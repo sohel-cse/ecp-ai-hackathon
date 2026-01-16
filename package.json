@@ -1,0 +1,56 @@
+{
+  "name": "ecommerce-platform-ddd-cqrs-es",
+  "version": "1.0.0",
+  "description": "E-commerce platform built with DDD, CQRS, Event Sourcing, and RabbitMQ",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "npm run start:all",
+    "start:identity": "node --trace-deprecation dist/services/identity-service/index.js",
+    "start:all": "concurrently --kill-others --kill-others-on-fail --handle-input --names identity \"npm run start:identity\"",
+    "dev": "npm run dev:all",
+    "dev:identity": "tsx watch src/services/identity-service/index.ts --trace-deprecation",
+    "dev:all": "concurrently --kill-others --kill-others-on-fail --handle-input --names identity \"npm run dev:identity\"",
+    "lint": "eslint src --ext .ts",
+    "test": "jest"
+  },
+  "keywords": [
+    "ddd",
+    "cqrs",
+    "event-sourcing",
+    "ecommerce",
+    "rabbitmq"
+  ],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@types/amqplib": "^0.10.8",
+    "@types/bcrypt": "^6.0.0",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/morgan": "^1.9.10",
+    "@typescript-eslint/eslint-plugin": "^8.53.0",
+    "@typescript-eslint/parser": "^8.53.0",
+    "concurrently": "^9.2.1",
+    "eslint": "^9.39.2",
+    "jest": "^30.2.0",
+    "ts-jest": "^29.4.6",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "amqplib": "^0.10.9",
+    "bcrypt": "^6.0.0",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
+    "express": "^5.2.1",
+    "helmet": "^8.1.0",
+    "jsonwebtoken": "^9.0.3",
+    "mongodb": "^7.0.0",
+    "morgan": "^1.10.1",
+    "redis": "^5.10.0",
+    "uuid": "^13.0.0",
+    "zod": "^4.3.5"
+  }
+}
